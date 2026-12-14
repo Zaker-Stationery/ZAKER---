@@ -363,7 +363,6 @@ tbody td{padding:9px 11px;font-size:.8rem;}
 }
 </style>
 
-<script src="img/p/images.js"></script>
 </head>
 <body>
 
@@ -782,7 +781,7 @@ function saveProds(){ localStorage.setItem('zk_prods', JSON.stringify(PRODS)); }
 
 let PRODS = loadProds();
 PRODS.forEach((p,i)=>{ if(p._i===undefined)p._i=i; if(!p.img)p.img=''; if(!p.category)p.category='stationery'; });
-// product type -> image (temporary: data URIs from img/p/images.js)
+// product type -> image (files in img/p/)
 const TYPE_STOP = new Set(("ورقه ورقة ورق مللي مم سم ق ص ب ع ث ج e a لون الوان اشكال شكل مقاس حجم عدد حبه حبات قطعه قطع صغير كبير وسط عادي جامبو ميني ازرق احمر اسود ابيض اصفر اخضر وردي بني رمادي برتقالي موف بنفسجي بيج كحلي ذهبي فضي شفاف ملون ايطالي مصري صيني تركي كوريه ياباني المعاصر روتو الاضواء بريما سلاح التلميذ الامتحان كونكت برافو لوكس الحسام عجلان علاء امازون روتانا ساسكو ارابيسك غزاله جالاكسي بيور ترم تاني تانيه اول بلس اكسترا").split(" "));
 const TYPE_SUBJ = new Set(("عربي عربى علوم رياضيات جيم دراسات ماث دين رياضه انجليزي لغه لغات حساب كيمياء فيزياء احياء تاريخ جغرافيا فلسفه منطق حاسب كمبيوتر ساينس سوشيال").split(" "));
 function typeOf(name){
@@ -794,7 +793,29 @@ function typeOf(name){
   if(head==="اله"||head==="حاسبه") return "اله حاسبه";
   return head;
 }
-if(typeof TYPE_IMG_DATA!=="undefined"){ PRODS.forEach(p=>{ if(!p.img){ const t=typeOf(p.name); if(TYPE_IMG_DATA[t]) p.img=TYPE_IMG_DATA[t]; } }); }
+const TYPE_IMG = {
+  "كتب مدرسيه":"img/p/schoolbooks.jpg",
+  "قلم":"img/p/pen.jpg",
+  "كشكول":"img/p/notebook.jpg",
+  "كارت":"img/p/cards.jpg",
+  "عطر":"img/p/perfume.jpg",
+  "ساعه":"img/p/watch.jpg",
+  "نوته":"img/p/notepad.jpg",
+  "سبوره":"img/p/whiteboard.jpg",
+  "مسدس":"img/p/gluegun.jpg",
+  "(غ.م)":"img/p/schoolbooks.jpg",
+  "كوره":"img/p/ball.jpg",
+  "استيكه":"img/p/eraser.jpg",
+  "مسطره":"img/p/ruler.jpg",
+  "فلاش":"img/p/flashcards.jpg",
+  "اله حاسبه":"img/p/calculator.jpg",
+  "كراسه":"img/p/exercisebook.jpg",
+  "مقلمه":"img/p/pencilcase.jpg",
+  "استيكي":"img/p/stickynotes.jpg",
+  "دبوس":"img/p/pins.jpg",
+  "طقم":"img/p/brushset.jpg"
+};
+PRODS.forEach(p=>{ if(!p.img){ const t=typeOf(p.name); if(TYPE_IMG[t]) p.img=TYPE_IMG[t]; } });
 
 // Settings
 const DEF_SETTINGS = {
