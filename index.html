@@ -363,6 +363,7 @@ tbody td{padding:9px 11px;font-size:.8rem;}
 }
 </style>
 
+<script src="img/p/images.js"></script>
 </head>
 <body>
 
@@ -781,6 +782,19 @@ function saveProds(){ localStorage.setItem('zk_prods', JSON.stringify(PRODS)); }
 
 let PRODS = loadProds();
 PRODS.forEach((p,i)=>{ if(p._i===undefined)p._i=i; if(!p.img)p.img=''; if(!p.category)p.category='stationery'; });
+// product type -> image (temporary: data URIs from img/p/images.js)
+const TYPE_STOP = new Set(("ورقه ورقة ورق مللي مم سم ق ص ب ع ث ج e a لون الوان اشكال شكل مقاس حجم عدد حبه حبات قطعه قطع صغير كبير وسط عادي جامبو ميني ازرق احمر اسود ابيض اصفر اخضر وردي بني رمادي برتقالي موف بنفسجي بيج كحلي ذهبي فضي شفاف ملون ايطالي مصري صيني تركي كوريه ياباني المعاصر روتو الاضواء بريما سلاح التلميذ الامتحان كونكت برافو لوكس الحسام عجلان علاء امازون روتانا ساسكو ارابيسك غزاله جالاكسي بيور ترم تاني تانيه اول بلس اكسترا").split(" "));
+const TYPE_SUBJ = new Set(("عربي عربى علوم رياضيات جيم دراسات ماث دين رياضه انجليزي لغه لغات حساب كيمياء فيزياء احياء تاريخ جغرافيا فلسفه منطق حاسب كمبيوتر ساينس سوشيال").split(" "));
+function typeOf(name){
+  const s=String(name||"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ـ/g,"").replace(/[\u0660-\u0669]/g,"").replace(/[0-9]/g,"").replace(/[^\w\u0600-\u06FF]+/g," ").toLowerCase();
+  const toks=s.split(" ").filter(t=>t&&t.length>1&&!TYPE_STOP.has(t));
+  if(!toks.length) return "(غ.م)";
+  const head=toks[0];
+  if(TYPE_SUBJ.has(head)) return "كتب مدرسيه";
+  if(head==="اله"||head==="حاسبه") return "اله حاسبه";
+  return head;
+}
+if(typeof TYPE_IMG_DATA!=="undefined"){ PRODS.forEach(p=>{ if(!p.img){ const t=typeOf(p.name); if(TYPE_IMG_DATA[t]) p.img=TYPE_IMG_DATA[t]; } }); }
 
 // Settings
 const DEF_SETTINGS = {
